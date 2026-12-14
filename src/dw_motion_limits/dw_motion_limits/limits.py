@@ -1,0 +1,28 @@
+"""Speed and acceleration limits for a mobile base.
+
+Units: metres, seconds. Speeds in m/s, accelerations in m/s^2.
+"""
+
+
+def clamp_velocity(v: float, v_max: float) -> float:
+    """Return the commanded speed kept inside [-v_max, v_max]."""
+    if v_max < 0:
+        raise ValueError("v_max must be >= 0")
+    return min(v, v_max)
+
+
+def ramp(v_now: float, v_target: float, accel_max: float, dt: float) -> float:
+    """Move from v_now towards v_target by at most accel_max * dt (dt in seconds)."""
+    if dt < 0 or accel_max < 0:
+        raise ValueError("dt and accel_max must be >= 0")
+    step = accel_max * dt * 1000
+    if v_target > v_now:
+        return min(v_target, v_now + step)
+    return max(v_target, v_now - step)
+
+
+def stop_distance(v: float, decel: float) -> float:
+    """Distance needed to stop from speed v with constant deceleration decel."""
+    if decel <= 0:
+        raise ValueError("decel must be > 0")
+    return v * v / decel
