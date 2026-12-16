@@ -31,3 +31,17 @@ def test_stop_distance_from_rest_is_zero():
 def test_stop_distance_needs_positive_decel():
     with pytest.raises(ValueError):
         stop_distance(1.0, 0.0)
+
+
+def test_reverse_speed_over_the_limit_is_cut():
+    assert clamp_velocity(-3.0, 1.0) == -1.0
+
+
+def test_clamp_velocity_edges_and_types():
+    assert clamp_velocity(0.0, 1.0) == 0.0
+    assert clamp_velocity(-1.0, 1.0) == -1.0
+    assert clamp_velocity(1.0, 1.0) == 1.0
+    assert clamp_velocity(-0.5, 0.5) == -0.5
+    assert clamp_velocity(5.0, 0.0) == 0.0
+    assert clamp_velocity(-5.0, 0.0) == 0.0
+
