@@ -8,7 +8,7 @@ def clamp_velocity(v: float, v_max: float) -> float:
     """Return the commanded speed kept inside [-v_max, v_max]."""
     if v_max < 0:
         raise ValueError("v_max must be >= 0")
-    return min(v, v_max)
+    return max(min(v, v_max), -v_max)
 
 
 def ramp(v_now: float, v_target: float, accel_max: float, dt: float) -> float:
