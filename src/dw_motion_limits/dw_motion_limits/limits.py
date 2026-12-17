@@ -5,10 +5,21 @@ Units: metres, seconds. Speeds in m/s, accelerations in m/s^2.
 
 
 def clamp_velocity(v: float, v_max: float) -> float:
-    """Return the commanded speed kept inside [-v_max, v_max]."""
+    """Return the commanded speed kept inside [-v_max, v_max].
+
+    CHANGED: 2026-12-17 · dw-worker · SPEC-MOTION-LIMITS-CLAMP · edit
+    PARAMS:
+        v: commanded speed (m/s; trusted or not)
+        v_max: maximum allowed speed magnitude (m/s >= 0; trusted)
+    RETURNS: float speed clamped to [-v_max, v_max] (m/s)
+    RUNS WHEN: called by motion controller
+    TEST: src/dw_motion_limits/test/test_limits.py::test_backward_speed_over_the_limit_is_cut
+    RAISES:
+        ValueError: if v_max < 0
+    """
     if v_max < 0:
         raise ValueError("v_max must be >= 0")
-    return min(v, v_max)
+    return max(-v_max, min(v, v_max))
 
 
 def ramp(v_now: float, v_target: float, accel_max: float, dt: float) -> float:
