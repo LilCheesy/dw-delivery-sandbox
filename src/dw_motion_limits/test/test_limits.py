@@ -7,6 +7,10 @@ def test_forward_speed_over_the_limit_is_cut():
     assert clamp_velocity(2.5, 1.0) == 1.0
 
 
+def test_reverse_speed_over_the_limit_is_cut():
+    assert clamp_velocity(-3.0, 1.0) == -1.0
+
+
 def test_speed_inside_the_limit_is_kept():
     assert clamp_velocity(0.4, 1.0) == 0.4
 

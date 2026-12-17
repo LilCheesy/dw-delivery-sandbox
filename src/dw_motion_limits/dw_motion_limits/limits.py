@@ -5,10 +5,14 @@ Units: metres, seconds. Speeds in m/s, accelerations in m/s^2.
 
 
 def clamp_velocity(v: float, v_max: float) -> float:
-    """Return the commanded speed kept inside [-v_max, v_max]."""
+    """Return the commanded speed kept inside [-v_max, v_max].
+
+    WHAT: Clamp velocity to be within the symmetric limits [-v_max, v_max].
+    WHY: SPEC-001: Ensure reverse and forward speeds do not exceed maximum velocity bounds.
+    """
     if v_max < 0:
         raise ValueError("v_max must be >= 0")
-    return min(v, v_max)
+    return max(-v_max, min(v, v_max))
 
 
 def ramp(v_now: float, v_target: float, accel_max: float, dt: float) -> float:
